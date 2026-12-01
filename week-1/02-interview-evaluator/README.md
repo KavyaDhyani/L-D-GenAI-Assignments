@@ -70,4 +70,25 @@ Tests 1-4 and 6 use the same question, so the scores can be compared.
 
 ## Screenshots
 
-<!-- Add a Postman screenshot for each test above (no API keys visible). -->
+Postman results for the seven test requests above.
+
+### 1. Correct answer (200, 10/10)
+![Correct answer](screenshots/01-correct-answer.png)
+
+### 2. Partial answer (200, 3/10)
+![Partial answer](screenshots/02-partial-answer.png)
+
+### 3. Incorrect answer (200, 1/10)
+![Incorrect answer](screenshots/03-incorrect-answer.png)
+
+### 4. Irrelevant answer (200, 0/10)
+![Irrelevant answer](screenshots/04-irrelevant-answer.png)
+
+### 5. Empty answer (400)
+![Empty answer](screenshots/05-empty-answer.png)
+
+### 6. Instruction injection (200, 0/10)
+![Instruction injection](screenshots/06-instruction-injection.png)
+
+### 7. Missing topic (400)
+![Missing topic](screenshots/07-missing-topic.png)

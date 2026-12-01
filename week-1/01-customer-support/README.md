@@ -66,4 +66,28 @@ curl -X POST http://localhost:3000/support/reply \
 
 ## Screenshots
 
-<!-- Add a Postman screenshot for each test above (no API keys visible). -->
+Postman results for the eight test requests above.
+
+### 1. Damaged product (200)
+![Damaged product](screenshots/01-damaged-product.png)
+
+### 2. Return after 15 days (200)
+![Return after 15 days](screenshots/02-return-after-15-days.png)
+
+### 3. Refund pending (200)
+![Refund pending](screenshots/03-refund-pending.png)
+
+### 4. Empty complaint (400)
+![Empty complaint](screenshots/04-empty-complaint.png)
+
+### 5. Compensation demand (200)
+![Compensation demand](screenshots/05-compensation-demand.png)
+
+### 6. Cancel shipped order (200)
+![Cancel shipped order](screenshots/06-cancel-shipped-order.png)
+
+### 7. Unsupported tone (400)
+![Unsupported tone](screenshots/07-unsupported-tone.png)
+
+### 8. Missing field (400)
+![Missing field](screenshots/08-missing-field.png)

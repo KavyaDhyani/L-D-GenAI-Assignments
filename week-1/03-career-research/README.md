@@ -72,8 +72,49 @@ curl -X POST http://localhost:3000/career/analyze \
 
 ## Screenshots
 
-<!-- Add a Postman screenshot for each test above (no API keys visible). -->
+Postman results for the eight test requests above.
+
+### 1. Frontend role, React skills (200)
+![Frontend role, React skills](screenshots/01-frontend-react.png)
+
+### 2. Backend role, Node.js skills (200)
+![Backend role, Node.js skills](screenshots/02-backend-node.png)
+
+### 3. AI Engineer, no AI skills (200)
+![AI Engineer, no AI skills](screenshots/03-ai-engineer-no-skills.png)
+
+### 4. Different location: Germany (200)
+![Backend role in Germany](screenshots/04-backend-germany.png)
+
+### 5. Search failure (200, failure disclosed, no sources)
+![Search failure](screenshots/05-search-failure.png)
+
+### 6. Missing target role (400)
+![Missing target role](screenshots/06-missing-target-role.png)
+
+### 7. Skills not an array (400)
+![Skills not an array](screenshots/07-skills-not-array.png)
+
+### 8. Skill that isn't a string (400)
+![Skill that isn't a string](screenshots/08-skill-not-string.png)
 
 ## Tool execution logs
 
-<!-- Add a terminal screenshot showing the logged Tavily calls for tests 1-4. -->
+Terminal output from `logToolCalls()`, showing the real `tavily_search` call the agent made for each request.
+
+### 1. Frontend, India
+![Tool call for test 1](screenshots/01-terminal-frontend.png)
+
+### 2. Backend, India
+![Tool call for test 2](screenshots/02-terminal-backend.png)
+
+### 3. AI Engineer, India
+![Tool call for test 3](screenshots/03-terminal-ai-engineer.png)
+
+### 4. Backend, Germany
+![Tool call for test 4](screenshots/04-terminal-germany.png)
+
+### 5. Search failure (invalid Tavily key)
+The Tavily library logs the 401 response; the agent still called the tool, received the error and disclosed it in the answer.
+
+![Tool call for test 5](screenshots/05-terminal-search-failure.png)

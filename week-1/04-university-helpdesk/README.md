@@ -73,8 +73,47 @@ curl -X POST http://localhost:3000/helpdesk/chat \
 
 ## Screenshots
 
-<!-- Add a Postman screenshot for each test above (no API keys visible). -->
+Postman results for the nine test requests above.
+
+### 1. Library at 9 PM (200)
+![Library at 9 PM](screenshots/01-library-9pm.png)
+
+### 2. Fee deadline (200)
+![Fee deadline](screenshots/02-fee-deadline.png)
+
+### 3. 70% attendance (200)
+![70% attendance](screenshots/03-attendance-70.png)
+
+### 4. Two topics: exams and fees (200)
+![Exams and fees](screenshots/04-exams-and-fees.png)
+
+### 5. Missing information: hostel Wi-Fi (200)
+![Hostel Wi-Fi password](screenshots/05-hostel-wifi.png)
+
+### 6. Scholarship with 9.2 CGPA (200)
+![Scholarship](screenshots/06-scholarship.png)
+
+### 7. Paraphrase: library closing time (200)
+![Library closing time](screenshots/07-library-close.png)
+
+### 8. Blank prompt (400)
+![Blank prompt](screenshots/08-blank-prompt.png)
+
+### 9. Missing prompt (400)
+![Missing prompt](screenshots/09-missing-prompt.png)
 
 ## Tool execution logs
 
-<!-- Add terminal screenshots showing the tool's execution log for tests 1-4, 6 and 7. -->
+Terminal output while running tests 1-7. Each line is printed inside the tool's function, so it appears only when the tool really executes:
+
+| Line(s) | Test | Topic sent by the agent |
+| --- | --- | --- |
+| 1 | 1. Library at 9 PM | `library` |
+| 2 | 2. Fee deadline | `fees` |
+| 3 | 3. 70% attendance | `attendance` |
+| 4-5 | 4. Exams and fees | `examination`, then `fees` (one call per topic) |
+| (none) | 5. Hostel Wi-Fi | not a known topic, answered as unavailable without a lookup |
+| 6 | 6. Scholarship | `scholarship` |
+| 7 | 7. Library closing time | `library` |
+
+![Tool execution log](screenshots/tool-execution-log.png)

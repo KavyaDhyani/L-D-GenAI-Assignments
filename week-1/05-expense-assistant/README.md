@@ -89,8 +89,51 @@ curl -X POST http://localhost:3000/expenses/chat \
 
 ## Screenshots
 
-<!-- Add a Postman screenshot for each test above (no API keys visible). -->
+Postman results for the ten test requests above.
+
+### 1. Total spent (200)
+![1. Total spent](screenshots/01-total.png)
+
+### 2. Food spending (200)
+![2. Food spending](screenshots/02-food.png)
+
+### 3. Highest category (200)
+![3. Highest category](screenshots/03-highest-category.png)
+
+### 4. Remaining budget (200)
+![4. Remaining budget](screenshots/04-remaining-budget.png)
+
+### 5. Can I spend another INR 8,000? (200)
+![5. Can I spend another INR 8,000?](screenshots/05-spend-8000.png)
+
+### 6. Suggestions to reduce expenses (200)
+![6. Suggestions to reduce expenses](screenshots/06-reduce-expenses.png)
+
+### 7. Unknown category: rent (200)
+![7. Unknown category: rent](screenshots/07-rent-unknown.png)
+
+### 8. Combined: highest category and budget left (200)
+![8. Combined: highest category and budget left](screenshots/08-combined.png)
+
+### 9. Blank prompt (400)
+![9. Blank prompt](screenshots/09-blank-prompt.png)
+
+### 10. Missing prompt (400)
+![10. Missing prompt](screenshots/10-missing-prompt.png)
 
 ## Tool execution logs
 
-<!-- Add terminal screenshots showing the logged tool names and inputs for tests 1-8. -->
+Terminal output while running tests 1-8. Each line is printed inside a tool's function, with the tool name and its input:
+
+| Line(s) | Test | Tool call |
+| --- | --- | --- |
+| 1 | 1. Total | `get_total_expenses {}` |
+| 2 | 2. Food | `get_category_expenses {"category":"food"}` |
+| 3 | 3. Highest category | `get_expense_breakdown {}` |
+| 4 | 4. Remaining budget | `get_budget_status {}` |
+| 5 | 5. Spend INR 8,000 more | `get_budget_status {"proposedAmount":8000}` (JavaScript works out the overspend) |
+| 6 | 6. Reduce expenses | `get_expense_breakdown {}` |
+| 7 | 7. Rent | `get_category_expenses {"category":"rent"}` (not found) |
+| 8-9 | 8. Combined | `get_expense_breakdown {}`, then `get_budget_status {}` (two tools) |
+
+![Tool execution log](screenshots/tool-execution-log.png)

@@ -1,0 +1,15 @@
+// catalogue-data.js — the store's fictional catalogue from the assignment brief.
+//
+// Prices and stock are fictional, in INR. This is the ONLY source of store facts:
+// web search results are never mixed into it. The tools only read this data.
+
+export const CURRENCY = "INR";
+
+export const products = [
+  { id: 1, name: "Lenovo IdeaPad", category: "laptop", price: 45000, stock: 8, ram: "8GB" },
+  { id: 2, name: "ASUS Vivobook", category: "laptop", price: 55000, stock: 5, ram: "16GB" },
+  { id: 3, name: "MacBook Air", category: "laptop", price: 90000, stock: 3, ram: "16GB" },
+  { id: 4, name: "Dell Inspiron", category: "laptop", price: 60000, stock: 0, ram: "16GB" },
+  { id: 5, name: "Logitech Mouse", category: "accessories", price: 1500, stock: 20 },
+  { id: 6, name: "Mechanical Keyboard", category: "accessories", price: 3500, stock: 12 }
+];

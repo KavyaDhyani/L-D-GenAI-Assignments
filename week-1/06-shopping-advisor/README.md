@@ -78,8 +78,51 @@ curl -X POST http://localhost:3000/shopping/chat \
 
 ## Screenshots
 
-<!-- Add a Postman screenshot for each test above (no API keys visible). -->
+Postman results for the ten test requests above.
+
+### 1. Store price of MacBook Air (200)
+![1. Store price of MacBook Air](screenshots/01-macbook-price.png)
+
+### 2. Laptops up to INR 60,000 (200)
+![2. Laptops up to INR 60,000](screenshots/02-laptops-within-60000.png)
+
+### 3. Is Dell Inspiron available? (200)
+![3. Is Dell Inspiron available?](screenshots/03-dell-availability.png)
+
+### 4. Recommend an available 16GB laptop (200)
+![4. Recommend an available 16GB laptop](screenshots/04-recommend-16gb.png)
+
+### 5. Compare ASUS Vivobook with online prices (200)
+![5. Compare ASUS Vivobook with online prices](screenshots/05-compare-online.png)
+
+### 6. Laptop and accessories within INR 60,000 (200)
+![6. Laptop and accessories within INR 60,000](screenshots/06-laptop-and-accessories.png)
+
+### 7. General question: operating system (200)
+![7. General question: operating system](screenshots/07-general-question.png)
+
+### 8. API example: student laptop (200)
+![8. API example: student laptop](screenshots/08-api-example.png)
+
+### 9. Blank prompt (400)
+![9. Blank prompt](screenshots/09-blank-prompt.png)
+
+### 10. Missing prompt (400)
+![10. Missing prompt](screenshots/10-missing-prompt.png)
 
 ## Tool execution logs
 
-<!-- Add terminal screenshots showing the logged tool calls for tests 1-8. -->
+Terminal output while running tests 1-8: every tool the agent called, with its input. Store questions use only the store tools; web search runs only for the online comparison:
+
+| Test | Tool calls |
+| --- | --- |
+| 1. MacBook Air price | `search_product` |
+| 2. Laptops up to INR 60,000 | `filter_products` (laptop, maxPrice 60000) |
+| 3. Dell availability | `check_stock` |
+| 4. Available 16GB laptop | `filter_products` (laptop, maxPrice 60000, minRamGB 16) |
+| 5. Online comparison | `search_product`, then `tavily_search` (store + web) |
+| 6. Laptop and accessories | `filter_products` twice (laptop, accessories) |
+| 7. Operating system | none (answered directly) |
+| 8. API example | `filter_products` (laptop, minRamGB 16, maxPrice 60000) |
+
+![Tool execution log](screenshots/tool-execution-log.png)
